@@ -71,6 +71,11 @@ main { padding-top:10px;padding-bottom:10px }
 .players.arena .table-center span { display:block }
 .players.arena .center-scores { display:grid;grid-template-columns:1fr 1fr;gap:1px 4px;margin-top:4px;color:#dfc797;font-size:9px;white-space:nowrap }
 #winningHand:empty,#result:empty,#resultDetail:empty { display:none }
+#winningHand { display:flex;flex-wrap:nowrap;align-items:flex-end;gap:2px;overflow-x:auto;max-width:100%;padding:4px 0;min-height:0 }
+#winningHand .tile { flex:0 0 auto;min-width:0;width:clamp(19px, 6vw, 35px);height:clamp(29px, 8.6vw, 50px);font-size:clamp(12px, 3.4vw, 20px) }
+#winningHand .tile .suit { font-size:clamp(7px, 1.8vw, 11px) }
+#result,#resultDetail { overflow-wrap:anywhere;line-height:1.5 }
+
 .hand-row { display:flex;align-items:flex-end;gap:8px;min-width:0 }
 #hand { flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:3px;padding:8px 4px 5px;min-height:72px }
 #hand .tile { min-width:var(--hand-width,42px);width:var(--hand-width,42px);height:calc(var(--hand-width,42px) * 1.43);font-size:calc(var(--hand-width,42px) * .57);box-shadow:0 3px 4px #0006 }
