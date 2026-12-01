@@ -18,12 +18,12 @@ main { padding-top:10px;padding-bottom:10px }
 .players.arena .player.active { outline:2px solid #ffdf7b }
 .players.arena { --meld-w:18px;--meld-h:25px;--corner:94px;--rail:26px }
 .players.arena .seat-hand { position:absolute;display:flex;margin:0;min-height:0;gap:1px;flex-wrap:nowrap }
-.players.arena .hand-top { left:var(--rail);right:var(--rail);top:4px;justify-content:flex-end }
+.players.arena .hand-top { left:var(--rail);right:var(--rail);top:4px;flex-direction:row-reverse;justify-content:flex-start }
 .arena:has(.meld-top) .hand-top { left:var(--corner) }
 .arena:has(.meld-right) .hand-top { right:var(--right-depth) }
 .players.arena .hand-left,.players.arena .hand-right { top:var(--rail);bottom:var(--rail);flex-direction:column }
 .players.arena .hand-left { left:4px;justify-content:flex-start }
-.players.arena .hand-right { right:4px;justify-content:flex-end }
+.players.arena .hand-right { right:4px;flex-direction:column-reverse;justify-content:flex-start }
 .arena:has(.meld-top) .hand-left { top:var(--top-depth) }
 .arena:has(.meld-right) .hand-right { top:var(--corner) }
 .arena:has(.meld-left) .hand-left { bottom:var(--corner) }
@@ -31,6 +31,9 @@ main { padding-top:10px;padding-bottom:10px }
 .players.arena .seat-hand .tile { flex:0 1 auto;min-width:0;min-height:0;width:22px;height:24px;font-size:12px;overflow:hidden }
 .players.arena .hand-top .tile { width:22px;height:29px;font-size:13px }
 .players.arena .seat-hand .suit { font-size:7px }
+.players.arena .hand-top .tile { transform:rotate(180deg) }
+.players.arena .hand-left .tile { transform:rotate(90deg) scale(.84) }
+.players.arena .hand-right .tile { transform:rotate(-90deg) scale(.84) }
 .side-scores { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px }
 .side-scores:empty { display:none }
 .side-scores .player,.single-score .player { display:flex;align-items:baseline;gap:6px;min-width:0;padding:4px 8px;font-size:12px }
